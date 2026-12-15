@@ -1,0 +1,37 @@
+[
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-15 11:02:14.746159",
+  "name": "Schedule",
+  "workflow_action_name": "Schedule"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-15 11:02:14.766922",
+  "name": "Dispatch",
+  "workflow_action_name": "Dispatch"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-15 11:02:14.782213",
+  "name": "Mark Delivered",
+  "workflow_action_name": "Mark Delivered"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-15 11:02:14.787394",
+  "name": "Receive POD",
+  "workflow_action_name": "Receive POD"
+ },
+ {
+  "docstatus": 0,
+  "doctype": "Workflow Action Master",
+  "modified": "2026-12-15 11:02:14.802829",
+  "name": "Cancel",
+  "workflow_action_name": "Cancel"
+ }
+]
