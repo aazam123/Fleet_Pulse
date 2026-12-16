@@ -1,0 +1,20 @@
+{
+ "absolute_value": 0,
+ "align_labels_right": 0,
+ "creation": "2026-12-15 10:55:00",
+ "custom_format": 1,
+ "disabled": 0,
+ "doc_type": "Trip Sheet",
+ "doctype": "Print Format",
+ "font_size": 12,
+ "format_data": "[]",
+ "html": "<h2>{{ _('Consignment Note / LR') }} {{ doc.lr_number }}</h2><p><strong>{{ _('Customer') }}:</strong> {{ doc.customer }}<br><strong>{{ _('Route') }}:</strong> {{ doc.route or '' }}<br><strong>{{ _('Vehicle') }}:</strong> {{ doc.vehicle }} | <strong>{{ _('Driver') }}:</strong> {{ doc.driver }}<br><strong>{{ _('Cargo') }}:</strong> {{ doc.cargo_description or '' }} | <strong>{{ _('Weight') }}:</strong> {{ doc.weight_ton }}</p><table class='table table-bordered'><thead><tr><th>{{ _('Stop') }}</th><th>{{ _('Location') }}</th><th>{{ _('Planned') }}</th><th>{{ _('Reached') }}</th></tr></thead><tbody>{% for stop in doc.stops %}<tr><td>{{ stop.stop_type }}</td><td>{{ stop.location }}</td><td>{{ frappe.utils.format_datetime(stop.planned_at) if stop.planned_at else '' }}</td><td>{{ frappe.utils.format_datetime(stop.reached_at) if stop.reached_at else '' }}</td></tr>{% endfor %}</tbody></table><p><strong>{{ _('Freight') }}:</strong> {{ doc.get_formatted('freight_amount') }}<br><strong>{{ _('POD') }}:</strong> {{ _('Attached') if doc.pod_attached else _('Pending') }}</p>",
+ "margin_bottom": 15,
+ "margin_left": 15,
+ "margin_right": 15,
+ "margin_top": 15,
+ "module": "Fleet Pluse",
+ "name": "Consignment Note",
+ "print_format_type": "Jinja",
+ "standard": "Yes"
+}

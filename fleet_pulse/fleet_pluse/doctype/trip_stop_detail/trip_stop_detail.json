@@ -1,0 +1,66 @@
+{
+ "actions": [],
+ "creation": "2026-07-15 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "stop_type",
+  "location",
+  "contact_person",
+  "remarks",
+  "planned_at",
+  "reached_at"
+ ],
+ "fields": [
+  {
+   "fieldname": "stop_type",
+   "fieldtype": "Select",
+   "label": "Stop Type",
+   "options": "\nPickup\nDrop",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "location",
+   "fieldtype": "Data",
+   "label": "Location",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "contact_person",
+   "fieldtype": "Data",
+   "label": "Contact Person",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Small Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "planned_at",
+   "fieldtype": "Datetime",
+   "label": "Planned Arrival",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reached_at",
+   "fieldtype": "Datetime",
+   "label": "Actual Arrival",
+   "in_list_view": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 10:55:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Pluse",
+ "name": "Trip Stop Detail",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "istable": 1,
+ "editable_grid": 1
+}

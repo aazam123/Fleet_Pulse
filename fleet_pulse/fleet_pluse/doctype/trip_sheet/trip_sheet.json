@@ -1,0 +1,389 @@
+{
+ "actions": [],
+ "creation": "2026-07-15 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "booking",
+  "customer",
+  "lr_number",
+  "company",
+  "route",
+  "cargo_description",
+  "weight_ton",
+  "column_break_main",
+  "workflow_state",
+  "status",
+  "dispatch_section",
+  "vehicle",
+  "driver",
+  "column_break_dispatch",
+  "scheduled_departure",
+  "scheduled_arrival",
+  "dispatch_datetime",
+  "arrival_datetime",
+  "odometer_section",
+  "start_odometer",
+  "end_odometer",
+  "column_break_odo",
+  "distance_km",
+  "stops_section",
+  "stops",
+  "tracking_section",
+  "locations",
+  "freight_section",
+  "freight_amount",
+  "advance_given",
+  "currency",
+  "column_break_freight",
+  "total_expense",
+  "net_trip_margin",
+  "expenses",
+  "pod_section",
+  "pod_attached",
+  "pod_document",
+  "column_break_pod",
+  "billing_status",
+  "sales_invoice"
+ ],
+ "fields": [
+  {"fieldname": "billing_status", "label": "Billing Status", "fieldtype": "Select", "options": "Unbilled\nInvoiced", "default": "Unbilled", "read_only": 1, "allow_on_submit": 1},
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "label": "Currency",
+   "fetch_from": "company.default_currency",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "booking",
+   "fieldtype": "Link",
+   "label": "Freight Booking",
+   "options": "Freight Booking",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "customer",
+   "fieldtype": "Link",
+   "label": "Customer",
+   "options": "Customer",
+   "fetch_from": "booking.customer",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "lr_number",
+   "fieldtype": "Data",
+   "label": "LR Number",
+   "reqd": 1,
+   "unique": 1,
+   "set_only_once": 1,
+   "in_list_view": 1,
+   "description": "Bilty / Lorry Receipt number."
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "label": "Workflow State",
+   "options": "Workflow State",
+   "hidden": 1,
+   "allow_on_submit": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nScheduled\nIn Transit\nDelivered\nPOD Received\nCancelled",
+   "default": "Draft",
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "dispatch_section",
+   "fieldtype": "Section Break",
+   "label": "Dispatch"
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "label": "Vehicle",
+   "options": "Fleet Vehicle",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "label": "Driver",
+   "options": "Employee",
+   "reqd": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_dispatch",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "dispatch_datetime",
+   "fieldtype": "Datetime",
+   "label": "Dispatch Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "arrival_datetime",
+   "fieldtype": "Datetime",
+   "label": "Arrival Datetime",
+   "read_only": 1
+  },
+  {
+   "fieldname": "odometer_section",
+   "fieldtype": "Section Break",
+   "label": "Odometer"
+  },
+  {
+   "fieldname": "start_odometer",
+   "fieldtype": "Float",
+   "label": "Start Odometer",
+   "reqd": 1
+  },
+  {
+   "fieldname": "end_odometer",
+   "fieldtype": "Float",
+   "label": "End Odometer"
+  },
+  {
+   "fieldname": "column_break_odo",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance (KM)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stops_section",
+   "fieldtype": "Section Break",
+   "label": "Stops"
+  },
+  {
+   "fieldname": "stops",
+   "fieldtype": "Table",
+   "label": "Stops",
+   "options": "Trip Stop Detail"
+  },
+  {
+   "fieldname": "freight_section",
+   "fieldtype": "Section Break",
+   "label": "Freight & Expenses"
+  },
+  {
+   "fieldname": "freight_amount",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "label": "Freight Amount",
+   "reqd": 1,
+   "fetch_from": "booking.freight_amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "advance_given",
+   "fieldtype": "Currency",
+   "options": "currency",
+   "label": "Advance Given",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_freight",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "total_expense",
+   "fieldtype": "Currency",
+   "label": "Total Expense",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_trip_margin",
+   "fieldtype": "Currency",
+   "label": "Net Trip Margin",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "expenses",
+   "fieldtype": "Table",
+   "label": "Expenses",
+   "options": "Trip Expense Detail"
+  },
+  {
+   "fieldname": "pod_section",
+   "fieldtype": "Section Break",
+   "label": "Proof of Delivery"
+  },
+  {
+   "fieldname": "pod_attached",
+   "fieldtype": "Check",
+   "label": "POD Attached",
+   "allow_on_submit": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "pod_document",
+   "fieldtype": "Attach",
+   "label": "POD Document",
+   "allow_on_submit": 1
+  },
+  {
+   "fieldname": "column_break_pod",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "sales_invoice",
+   "fieldtype": "Link",
+   "label": "Sales Invoice",
+   "options": "Sales Invoice",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "company",
+   "label": "Company",
+   "fieldtype": "Link",
+   "options": "Company",
+   "fetch_from": "booking.company",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "route",
+   "label": "Route",
+   "fieldtype": "Link",
+   "options": "Transport Route",
+   "fetch_from": "booking.route",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cargo_description",
+   "label": "Cargo",
+   "fieldtype": "Small Text",
+   "fetch_from": "booking.cargo_description",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weight_ton",
+   "label": "Weight (Ton)",
+   "fieldtype": "Float",
+   "fetch_from": "booking.weight_ton",
+   "read_only": 1
+  },
+  {
+   "fieldname": "scheduled_departure",
+   "label": "Scheduled Departure",
+   "fieldtype": "Datetime",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "scheduled_arrival",
+   "label": "Expected Arrival",
+   "fieldtype": "Datetime",
+   "reqd": 1
+  },
+  {
+   "fieldname": "tracking_section",
+   "label": "Location History",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "locations",
+   "label": "Check-ins",
+   "fieldtype": "Table",
+   "options": "Trip Location",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-15 10:55:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Pluse",
+ "name": "Trip Sheet",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "role": "Fleet Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "Fleet User",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  },
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "is_submittable": 1,
+ "autoname": "field:lr_number",
+ "naming_rule": "By fieldname",
+ "title_field": "lr_number",
+ "search_fields": "customer,vehicle,driver,status",
+ "track_changes": 1,
+ "default_print_format": "Consignment Note"
+}

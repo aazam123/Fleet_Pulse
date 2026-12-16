@@ -1,0 +1,6 @@
+{
+ "doctype": "Page", "name": "driver-settlement-dashboard",
+ "page_name": "driver-settlement-dashboard", "title": "Driver Settlement",
+ "module": "Driver Settlement", "standard": "Yes", "system_page": 0,
+ "roles": [{"role": "Fleet Manager"}, {"role": "System Manager"}]
+}

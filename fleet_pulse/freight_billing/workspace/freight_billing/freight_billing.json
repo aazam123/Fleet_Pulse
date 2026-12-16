@@ -1,0 +1,13 @@
+{
+ "doctype": "Workspace", "name": "Freight Billing", "title": "Freight Billing",
+ "label": "Freight Billing", "module": "Freight Billing", "public": 1,
+ "is_hidden": 0, "icon": "money-coins", "sequence_id": 53,
+ "roles": [{"role": "Fleet Manager"}, {"role": "System Manager"}],
+ "content": "[{\"id\":\"fb-dashboard\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Freight Billing Dashboard\",\"col\":4}},{\"id\":\"fb-batches\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Freight Billing Batches\",\"col\":4}},{\"id\":\"fb-rates\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Freight Rate Cards\",\"col\":4}}]",
+ "shortcuts": [
+  {"type": "Page", "label": "Freight Billing Dashboard", "link_to": "freight-billing-dashboard", "color": "Purple"},
+  {"type": "DocType", "label": "Freight Billing Batches", "link_to": "Freight Billing Batch", "doc_view": "List", "color": "Blue"},
+  {"type": "DocType", "label": "Freight Rate Cards", "link_to": "Freight Rate Card", "doc_view": "List", "color": "Green"}
+ ],
+ "links": []
+}

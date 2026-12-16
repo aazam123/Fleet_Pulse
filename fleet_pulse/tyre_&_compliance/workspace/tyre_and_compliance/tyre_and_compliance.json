@@ -1,0 +1,22 @@
+{
+ "doctype": "Workspace",
+ "name": "Tyre & Compliance",
+ "title": "Tyre & Compliance",
+ "label": "Tyre & Compliance",
+ "module": "Tyre & Compliance",
+ "public": 1,
+ "is_hidden": 0,
+ "icon": "tool",
+ "sequence_id": 51,
+ "content": "[{\"id\":\"tchead\",\"type\":\"header\",\"data\":{\"text\":\"<span class=\\\"h4\\\"><b>Tyre &amp; Compliance Dashboard</b></span>\",\"col\":12}},{\"id\":\"tcdashboard\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Tyre & Compliance Dashboard\",\"col\":12}}]",
+ "shortcuts": [
+  {
+   "type": "Page",
+   "label": "Tyre & Compliance Dashboard",
+   "link_to": "tyre-compliance-dashboard",
+   "color": "Green"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-17 12:00:00.000000"
+}

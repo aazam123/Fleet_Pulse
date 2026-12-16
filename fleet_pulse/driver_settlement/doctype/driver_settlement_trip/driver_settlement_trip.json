@@ -1,0 +1,71 @@
+{
+ "doctype": "DocType",
+ "name": "Driver Settlement Trip",
+ "module": "Driver Settlement",
+ "engine": "InnoDB",
+ "field_order": [
+  "trip_sheet",
+  "lr_number",
+  "vehicle",
+  "trip_advance",
+  "driver_expense",
+  "settlement_amount"
+ ],
+ "fields": [
+  {
+   "fieldname": "trip_sheet",
+   "fieldtype": "Link",
+   "label": "Trip Sheet",
+   "options": "Trip Sheet",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lr_number",
+   "fieldtype": "Data",
+   "label": "LR Number",
+   "fetch_from": "trip_sheet.lr_number",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "label": "Vehicle",
+   "options": "Fleet Vehicle",
+   "fetch_from": "trip_sheet.vehicle",
+   "read_only": 1
+  },
+  {
+   "fieldname": "trip_advance",
+   "fieldtype": "Currency",
+   "label": "Trip Advance",
+   "options": "currency",
+   "fetch_from": "trip_sheet.advance_given",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "driver_expense",
+   "fieldtype": "Currency",
+   "label": "Driver Expense",
+   "options": "currency",
+   "reqd": 1,
+   "non_negative": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "settlement_amount",
+   "fieldtype": "Currency",
+   "label": "Settlement Amount",
+   "options": "currency",
+   "read_only": 1,
+   "in_list_view": 1
+  }
+ ],
+ "istable": 1,
+ "is_submittable": 0,
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

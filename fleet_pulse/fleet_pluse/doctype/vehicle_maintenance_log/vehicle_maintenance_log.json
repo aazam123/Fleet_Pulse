@@ -1,0 +1,245 @@
+{
+ "actions": [],
+ "autoname": "naming_series:",
+ "creation": "2026-07-15 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "vehicle",
+  "maintenance_type",
+  "column_break_main",
+  "service_date",
+  "odometer_at_service",
+  "company",
+  "currency",
+  "workshop",
+  "work_done",
+  "links_section",
+  "service_schedule",
+  "column_break_links",
+  "breakdown_ticket",
+  "spares_section",
+  "spares_used",
+  "cost_section",
+  "labor_cost",
+  "column_break_cost",
+  "total_cost",
+  "stock_entry",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "VM-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "no_copy": 1,
+   "options": "VM-.YYYY.-",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Vehicle",
+   "options": "Fleet Vehicle",
+   "reqd": 1
+  },
+  {
+   "fieldname": "maintenance_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Maintenance Type",
+   "options": "\nPreventive Service\nBreakdown Repair\nTyre Replacement",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Today",
+   "fieldname": "service_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Service Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "odometer_at_service",
+   "fieldtype": "Float",
+   "label": "Odometer at Service",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "vehicle.company",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "options": "Currency",
+   "fetch_from": "company.default_currency",
+   "label": "Currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "workshop",
+   "fieldtype": "Link",
+   "options": "Supplier",
+   "label": "Workshop"
+  },
+  {
+   "fieldname": "work_done",
+   "fieldtype": "Small Text",
+   "label": "Work Done"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "options": "Vehicle Maintenance Log",
+   "label": "Amended From",
+   "no_copy": 1,
+   "read_only": 1,
+   "print_hide": 1
+  },
+  {
+   "fieldname": "links_section",
+   "fieldtype": "Section Break",
+   "label": "Schedule and Breakdown"
+  },
+  {
+   "depends_on": "eval:doc.maintenance_type == 'Preventive Service'",
+   "search_index": 1,
+   "fieldname": "service_schedule",
+   "fieldtype": "Link",
+   "label": "Service Schedule",
+   "options": "Vehicle Service Schedule"
+  },
+  {
+   "fieldname": "column_break_links",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:doc.maintenance_type == 'Breakdown Repair'",
+   "mandatory_depends_on": "eval:doc.maintenance_type == 'Breakdown Repair'",
+   "fieldname": "breakdown_ticket",
+   "fieldtype": "Link",
+   "label": "Breakdown Ticket",
+   "options": "Breakdown Ticket"
+  },
+  {
+   "fieldname": "spares_section",
+   "fieldtype": "Section Break",
+   "label": "Spares Used"
+  },
+  {
+   "fieldname": "spares_used",
+   "fieldtype": "Table",
+   "label": "Spares Used",
+   "options": "Maintenance Spare Item"
+  },
+  {
+   "fieldname": "cost_section",
+   "fieldtype": "Section Break",
+   "label": "Cost"
+  },
+  {
+   "fieldname": "labor_cost",
+   "fieldtype": "Currency",
+   "label": "Labor Cost",
+   "non_negative": 1,
+   "options": "Company:company:default_currency"
+  },
+  {
+   "fieldname": "column_break_cost",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "total_cost",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Total Cost",
+   "options": "Company:company:default_currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stock_entry",
+   "fieldtype": "Link",
+   "label": "Stock Entry",
+   "no_copy": 1,
+   "options": "Stock Entry",
+   "read_only": 1
+  }
+ ],
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Pluse",
+ "name": "Vehicle Maintenance Log",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "vehicle,maintenance_type,company",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

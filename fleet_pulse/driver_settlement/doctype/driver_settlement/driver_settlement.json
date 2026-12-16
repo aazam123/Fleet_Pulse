@@ -1,0 +1,186 @@
+{
+ "doctype": "DocType",
+ "name": "Driver Settlement",
+ "module": "Driver Settlement",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "company",
+  "currency",
+  "driver",
+  "posting_date",
+  "from_date",
+  "to_date",
+  "trips",
+  "total_trip_advance",
+  "total_driver_expense",
+  "net_payable_to_driver",
+  "settlement_mode",
+  "journal_entry",
+  "expense_account",
+  "payment_account",
+  "legacy_snapshot",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "label": "Series",
+   "options": "DS-.YYYY.-",
+   "default": "DS-.YYYY.-",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "label": "Currency",
+   "options": "Currency",
+   "fetch_from": "company.default_currency",
+   "read_only": 1,
+   "hidden": 1
+  },
+  {
+   "fieldname": "driver",
+   "fieldtype": "Link",
+   "label": "Driver",
+   "options": "Employee",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "posting_date",
+   "fieldtype": "Date",
+   "label": "Posting Date",
+   "default": "Today",
+   "reqd": 1
+  },
+  {
+   "fieldname": "from_date",
+   "fieldtype": "Date",
+   "label": "From Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "to_date",
+   "fieldtype": "Date",
+   "label": "To Date",
+   "reqd": 1
+  },
+  {
+   "fieldname": "trips",
+   "fieldtype": "Table",
+   "label": "Trips",
+   "options": "Driver Settlement Trip",
+   "reqd": 1
+  },
+  {
+   "fieldname": "total_trip_advance",
+   "fieldtype": "Currency",
+   "label": "Total Trip Advance",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "total_driver_expense",
+   "fieldtype": "Currency",
+   "label": "Total Driver Expense",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_payable_to_driver",
+   "fieldtype": "Currency",
+   "label": "Net Payable To Driver",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "settlement_mode",
+   "fieldtype": "Select",
+   "label": "Settlement Mode",
+   "options": "Payable to Driver\nRecovery from Driver\nSettled / Zero",
+   "read_only": 1
+  },
+  {
+   "fieldname": "journal_entry",
+   "fieldtype": "Link",
+   "label": "Journal Entry",
+   "options": "Journal Entry",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "expense_account",
+   "fieldtype": "Link",
+   "label": "Expense Account",
+   "options": "Account",
+   "description": "Blank uses Company Default Expense Account."
+  },
+  {
+   "fieldname": "payment_account",
+   "fieldtype": "Link",
+   "label": "Cash / Bank Account",
+   "options": "Account",
+   "description": "Blank uses Company default Cash, then Bank."
+  },
+  {
+   "fieldname": "legacy_snapshot",
+   "fieldtype": "Code",
+   "label": "Previous Payroll Values",
+   "options": "JSON",
+   "read_only": 1,
+   "hidden": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "options": "Driver Settlement",
+   "read_only": 1,
+   "no_copy": 1
+  }
+ ],
+ "istable": 0,
+ "is_submittable": 1,
+ "autoname": "naming_series:",
+ "track_changes": 1,
+ "permissions": [
+  {
+   "role": "Fleet Manager",
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1
+  },
+  {
+   "role": "System Manager",
+   "create": 1,
+   "read": 1,
+   "write": 1,
+   "delete": 1,
+   "submit": 1,
+   "cancel": 1,
+   "amend": 1,
+   "print": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

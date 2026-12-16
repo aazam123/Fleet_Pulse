@@ -1,0 +1,6 @@
+{
+ "doctype": "Page", "name": "freight-billing-dashboard",
+ "page_name": "freight-billing-dashboard", "title": "Freight Billing",
+ "module": "Freight Billing", "standard": "Yes", "system_page": 0,
+ "roles": [{"role": "Fleet Manager"}, {"role": "System Manager"}]
+}

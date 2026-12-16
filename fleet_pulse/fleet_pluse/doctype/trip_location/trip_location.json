@@ -1,0 +1,20 @@
+{
+ "actions": [],
+ "creation": "2026-12-15 10:55:00",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": ["latitude", "longitude", "recorded_at"],
+ "fields": [
+  {"fieldname": "latitude", "fieldtype": "Float", "label": "Latitude", "precision": "6", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "longitude", "fieldtype": "Float", "label": "Longitude", "precision": "6", "reqd": 1, "in_list_view": 1},
+  {"fieldname": "recorded_at", "fieldtype": "Datetime", "label": "Recorded At", "reqd": 1, "in_list_view": 1}
+ ],
+ "istable": 1,
+ "module": "Fleet Pluse",
+ "name": "Trip Location",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

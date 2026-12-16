@@ -1,0 +1,120 @@
+{
+ "actions": [],
+ "creation": "2026-07-15 00:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "alerts_section",
+  "alert_role",
+  "alert_user",
+  "column_break_alerts",
+  "document_expiry_days",
+  "low_mileage_percent",
+  "invoicing_section",
+  "submit_invoice",
+  "transport_service_item",
+  "batch_freight_billing",
+  "stock_section",
+  "spare_issue_type"
+ ],
+ "fields": [
+  {"fieldname": "batch_freight_billing", "label": "Use Freight Billing Batches", "fieldtype": "Check", "default": "0", "description": "When enabled, receiving POD does not create an individual invoice. Bill eligible trips using Freight Billing Batch."},
+  {
+   "fieldname": "alerts_section",
+   "fieldtype": "Section Break",
+   "label": "Alerts"
+  },
+  {
+   "fieldname": "alert_role",
+   "fieldtype": "Link",
+   "label": "Alert Role",
+   "options": "Role",
+   "description": "Users with this role get document-expiry ToDos and low-mileage alerts. Defaults to Fleet Manager.",
+   "default": "Fleet Manager"
+  },
+  {
+   "fieldname": "column_break_alerts",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "document_expiry_days",
+   "fieldtype": "Int",
+   "label": "Document Expiry Alert (Days)",
+   "default": "15",
+   "non_negative": 1,
+   "description": "Alert when a vehicle document expires within these many days."
+  },
+  {
+   "fieldname": "low_mileage_percent",
+   "fieldtype": "Percent",
+   "label": "Low Mileage Threshold (%)",
+   "default": "15",
+   "non_negative": 1,
+   "description": "Alert when a Fuel Log's KMPL falls more than this percent below the vehicle's standard mileage."
+  },
+  {
+   "fieldname": "invoicing_section",
+   "fieldtype": "Section Break",
+   "label": "Invoicing"
+  },
+  {
+   "fieldname": "transport_service_item",
+   "fieldtype": "Link",
+   "label": "Transport Service Item",
+   "options": "Item",
+   "description": "Non-stock sales item required when acknowledging proof of delivery."
+  },
+  {
+   "fieldname": "stock_section",
+   "fieldtype": "Section Break",
+   "label": "Stock"
+  },
+  {
+   "fieldname": "spare_issue_type",
+   "fieldtype": "Link",
+   "label": "Spare Issue Type",
+   "options": "Stock Entry Type",
+   "default": "Material Issue",
+   "description": "Use a Stock Entry Type with the Material Issue purpose."
+  },
+  {
+   "fieldname": "alert_user",
+   "fieldtype": "Link",
+   "label": "Additional Alert Recipient",
+   "options": "User",
+   "description": "Also notify this enabled Desk user, even if the role has no members."
+  },
+  {
+   "fieldname": "submit_invoice",
+   "fieldtype": "Check",
+   "label": "Submit Invoice on POD Receipt",
+   "description": "Leave off to create a draft for Accounts review. Requires Sales Invoice permissions."
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-15 10:55:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Pluse",
+ "name": "Fleet Pulse Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Fleet Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

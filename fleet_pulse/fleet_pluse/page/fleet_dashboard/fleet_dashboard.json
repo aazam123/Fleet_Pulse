@@ -1,0 +1,10 @@
+{
+ "doctype": "Page",
+ "name": "fleet-dashboard",
+ "page_name": "fleet-dashboard",
+ "title": "Fleet Pluse Dashboard",
+ "module": "Fleet Pluse",
+ "standard": "Yes",
+ "system_page": 0,
+ "roles": [{"role": "Fleet Manager"}, {"role": "Fleet User"}, {"role": "System Manager"}]
+}

@@ -1,0 +1,13 @@
+{
+ "doctype": "Workspace", "name": "Driver Settlement Hub", "title": "Driver Settlement Hub",
+ "label": "Driver Settlement", "module": "Driver Settlement", "public": 1,
+ "is_hidden": 0, "icon": "money-coins", "sequence_id": 52,
+ "roles": [{"role": "Fleet Manager"}, {"role": "System Manager"}],
+ "content": "[{\"id\":\"ds-dashboard\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Driver Settlement Dashboard\",\"col\":4}},{\"id\":\"ds-list\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Driver Settlements\",\"col\":4}},{\"id\":\"ds-summary\",\"type\":\"shortcut\",\"data\":{\"shortcut_name\":\"Driver Settlement Summary\",\"col\":4}}]",
+ "shortcuts": [
+  {"type": "Page", "label": "Driver Settlement Dashboard", "link_to": "driver-settlement-dashboard", "color": "Purple"},
+  {"type": "DocType", "label": "Driver Settlements", "link_to": "Driver Settlement", "doc_view": "List", "color": "Blue"},
+  {"type": "Report", "label": "Driver Settlement Summary", "link_to": "Driver Settlement Summary", "color": "Green"}
+ ],
+ "links": []
+}

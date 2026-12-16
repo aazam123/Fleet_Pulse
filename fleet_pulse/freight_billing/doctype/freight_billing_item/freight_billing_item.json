@@ -1,0 +1,59 @@
+{
+ "doctype": "DocType",
+ "name": "Freight Billing Item",
+ "module": "Freight Billing",
+ "engine": "InnoDB",
+ "istable": 1,
+ "is_submittable": 0,
+ "fields": [
+  {
+   "fieldname": "trip_sheet",
+   "fieldtype": "Link",
+   "label": "Trip Sheet",
+   "options": "Trip Sheet",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "lr_number",
+   "fieldtype": "Data",
+   "label": "Lr Number",
+   "read_only": 1
+  },
+  {
+   "fieldname": "vehicle",
+   "fieldtype": "Link",
+   "label": "Vehicle",
+   "options": "Fleet Vehicle",
+   "read_only": 1
+  },
+  {
+   "fieldname": "distance_km",
+   "fieldtype": "Float",
+   "label": "Distance Km",
+   "read_only": 1
+  },
+  {
+   "fieldname": "weight_tons",
+   "fieldtype": "Float",
+   "label": "Weight Tons"
+  },
+  {
+   "fieldname": "billed_amount",
+   "fieldtype": "Currency",
+   "label": "Billed Amount",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "field_order": [
+  "trip_sheet",
+  "lr_number",
+  "vehicle",
+  "distance_km",
+  "weight_tons",
+  "billed_amount"
+ ],
+ "autoname": "hash",
+ "permissions": []
+}

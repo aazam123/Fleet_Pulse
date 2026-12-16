@@ -1,0 +1,203 @@
+{
+ "actions": [],
+ "autoname": "field:tyre_serial_no",
+ "creation": "2026-07-15 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "tyre_serial_no",
+  "brand",
+  "column_break_main",
+  "status",
+  "purchase_section",
+  "purchase_date",
+  "purchase_cost",
+  "mount_section",
+  "current_vehicle",
+  "axle_position",
+  "column_break_mount",
+  "mounted_on",
+  "total_km_run",
+  "retread_section",
+  "retread_count",
+  "last_retread_on",
+  "column_break_retread",
+  "expected_life_km",
+  "km_since_retread"
+ ],
+ "fields": [
+  {
+   "fieldname": "tyre_serial_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Tyre Serial No",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "brand",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Brand"
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "In Stock",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "In Stock\nMounted\nRetreading\nScrapped",
+   "reqd": 1
+  },
+  {
+   "fieldname": "purchase_section",
+   "fieldtype": "Section Break",
+   "label": "Purchase"
+  },
+  {
+   "fieldname": "purchase_date",
+   "fieldtype": "Date",
+   "label": "Purchase Date"
+  },
+  {
+   "fieldname": "purchase_cost",
+   "fieldtype": "Currency",
+   "label": "Purchase Cost",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "mount_section",
+   "fieldtype": "Section Break",
+   "label": "Mount"
+  },
+  {
+   "mandatory_depends_on": "eval:doc.status == 'Mounted'",
+   "depends_on": "eval:doc.status == 'Mounted' || doc.status == 'In Stock'",
+   "search_index": 1,
+   "fieldname": "current_vehicle",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Current Vehicle",
+   "options": "Fleet Vehicle"
+  },
+  {
+   "mandatory_depends_on": "eval:doc.status == 'Mounted' || doc.current_vehicle",
+   "depends_on": "eval:doc.status == 'Mounted' || doc.status == 'In Stock'",
+   "fieldname": "axle_position",
+   "fieldtype": "Data",
+   "label": "Axle Position"
+  },
+  {
+   "fieldname": "column_break_mount",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mounted_on",
+   "fieldtype": "Date",
+   "label": "Mounted On",
+   "read_only": 1
+  },
+  {
+   "default": "0",
+   "no_copy": 1,
+   "fieldname": "total_km_run",
+   "fieldtype": "Float",
+   "label": "Total KM Run",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "retread_section",
+   "fieldtype": "Section Break",
+   "label": "Retread"
+  },
+  {
+   "default": "0",
+   "fieldname": "retread_count",
+   "fieldtype": "Int",
+   "label": "Retread Count",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_retread_on",
+   "fieldtype": "Date",
+   "label": "Last Retread On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_retread",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "expected_life_km",
+   "fieldtype": "Float",
+   "label": "Expected Life (KM)",
+   "non_negative": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "km_since_retread",
+   "fieldtype": "Float",
+   "label": "KM Since Retread",
+   "non_negative": 1,
+   "read_only": 1
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-16 12:00:00",
+ "modified_by": "Administrator",
+ "module": "Tyre & Compliance",
+ "name": "Tyre Asset",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "brand,status,current_vehicle",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "tyre_serial_no",
+ "track_changes": 1
+}

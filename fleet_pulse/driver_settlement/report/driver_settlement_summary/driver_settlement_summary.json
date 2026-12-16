@@ -1,0 +1,13 @@
+{
+ "doctype": "Report",
+ "name": "Driver Settlement Summary",
+ "report_name": "Driver Settlement Summary",
+ "ref_doctype": "Driver Settlement",
+ "report_type": "Script Report",
+ "module": "Driver Settlement",
+ "is_standard": "Yes",
+ "disabled": 0,
+ "prepared_report": 0,
+ "add_total_row": 0,
+ "roles": [{"role": "Fleet Manager"}, {"role": "System Manager"}]
+}

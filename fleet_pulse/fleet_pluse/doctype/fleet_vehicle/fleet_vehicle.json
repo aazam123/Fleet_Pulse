@@ -1,0 +1,296 @@
+{
+ "actions": [],
+ "autoname": "field:vehicle_no",
+ "creation": "2026-07-15 00:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "vehicle_no",
+  "vehicle_type",
+  "column_break_type",
+  "status",
+  "company",
+  "profile_section",
+  "make",
+  "model",
+  "registration_date",
+  "column_break_profile",
+  "chassis_no",
+  "engine_no",
+  "fuel_type",
+  "capacity_section",
+  "capacity_ton",
+  "tank_capacity_l",
+  "column_break_cap",
+  "standard_mileage",
+  "opening_odometer",
+  "current_odometer",
+  "assignment_section",
+  "assigned_driver",
+  "column_break_location",
+  "last_location",
+  "location_updated_at",
+  "documents_section",
+  "insurance_expiry",
+  "puc_expiry",
+  "column_break_docs",
+  "fitness_expiry",
+  "permit_expiry"
+ ],
+ "fields": [
+  {
+   "fieldname": "profile_section",
+   "fieldtype": "Section Break",
+   "label": "Vehicle Profile"
+  },
+  {
+   "fieldname": "make",
+   "fieldtype": "Data",
+   "label": "Make"
+  },
+  {
+   "fieldname": "model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "registration_date",
+   "fieldtype": "Date",
+   "label": "Registration Date"
+  },
+  {
+   "fieldname": "column_break_profile",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "chassis_no",
+   "fieldtype": "Data",
+   "label": "Chassis Number"
+  },
+  {
+   "fieldname": "engine_no",
+   "fieldtype": "Data",
+   "label": "Engine Number"
+  },
+  {
+   "fieldname": "fuel_type",
+   "fieldtype": "Data",
+   "label": "Fuel Type"
+  },
+  {
+   "description": "e.g. GJ-15-AT-1024",
+   "fieldname": "vehicle_no",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Vehicle No",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "vehicle_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Vehicle Type",
+   "options": "\nTruck\nTrailer\nContainer\nTempo",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_type",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Available",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Available\nIn Transit\nUnder Maintenance\nInactive",
+   "reqd": 1
+  },
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "capacity_section",
+   "fieldtype": "Section Break",
+   "label": "Capacity"
+  },
+  {
+   "fieldname": "capacity_ton",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Capacity (Ton)",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "tank_capacity_l",
+   "fieldtype": "Float",
+   "label": "Tank Capacity (L)",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_cap",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "standard_mileage",
+   "fieldtype": "Float",
+   "label": "Standard Mileage (KMPL)",
+   "non_negative": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "opening_odometer",
+   "fieldtype": "Float",
+   "label": "Opening Odometer",
+   "non_negative": 1,
+   "set_only_once": 1
+  },
+  {
+   "default": "0",
+   "fieldname": "current_odometer",
+   "fieldtype": "Float",
+   "label": "Current Odometer",
+   "non_negative": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "assignment_section",
+   "fieldtype": "Section Break",
+   "label": "Assignment"
+  },
+  {
+   "fieldname": "assigned_driver",
+   "fieldtype": "Link",
+   "label": "Assigned Driver",
+   "options": "Employee"
+  },
+  {
+   "fieldname": "column_break_location",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_location",
+   "fieldtype": "Data",
+   "label": "Last Location",
+   "read_only": 1
+  },
+  {
+   "fieldname": "location_updated_at",
+   "fieldtype": "Datetime",
+   "label": "Location Updated At",
+   "read_only": 1
+  },
+  {
+   "fieldname": "documents_section",
+   "fieldtype": "Section Break",
+   "label": "Document Expiry"
+  },
+  {
+   "fieldname": "insurance_expiry",
+   "fieldtype": "Date",
+   "label": "Insurance Expiry"
+  },
+  {
+   "fieldname": "puc_expiry",
+   "fieldtype": "Date",
+   "label": "PUC Expiry"
+  },
+  {
+   "fieldname": "column_break_docs",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fitness_expiry",
+   "fieldtype": "Date",
+   "label": "Fitness Expiry"
+  },
+  {
+   "fieldname": "permit_expiry",
+   "fieldtype": "Date",
+   "label": "Permit Expiry"
+  }
+ ],
+ "links": [
+  {
+   "group": "Workshop",
+   "link_doctype": "Vehicle Service Schedule",
+   "link_fieldname": "vehicle"
+  },
+  {
+   "group": "Workshop",
+   "link_doctype": "Vehicle Maintenance Log",
+   "link_fieldname": "vehicle"
+  },
+  {
+   "group": "Workshop",
+   "link_doctype": "Breakdown Ticket",
+   "link_fieldname": "vehicle"
+  },
+  {
+   "group": "Workshop",
+   "link_doctype": "Tyre Asset",
+   "link_fieldname": "current_vehicle"
+  }
+ ],
+ "modified": "2026-12-14 00:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Fleet Pluse",
+ "name": "Fleet Vehicle",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Fleet User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "vehicle_type,status,company,assigned_driver",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "vehicle_no",
+ "track_changes": 1
+}

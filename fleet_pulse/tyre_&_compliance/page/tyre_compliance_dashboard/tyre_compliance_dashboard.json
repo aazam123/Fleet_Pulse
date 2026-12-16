@@ -1,0 +1,10 @@
+{
+ "doctype":"Page",
+ "name":"tyre-compliance-dashboard",
+ "page_name":"tyre-compliance-dashboard",
+ "title":"Tyre & Compliance Dashboard",
+ "module":"Tyre & Compliance",
+ "standard":"Yes",
+ "system_page":0,
+ "roles":[{"role":"Fleet Manager"},{"role":"Fleet User"},{"role":"System Manager"}]
+}
